@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>class</title>
+    <style>
+        .cm {
+            height: 200px;
+            color: white;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .c {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .st {
+            width: 10px;
+            height: 30px;
+            border: 2px solid black;
+        }
+        
+        .cup {
+            width: 400px;
+            height: 600px;
+            border: 2px solid black;
+            border-top: none;
+            position: relative;
+        }
+        
+        button {
+            background-color: red;
+            color: yellow;
+            padding: 10px;
+        }
+        
+        .co {
+            width: 100%;
+            background-color: brown;
+            height: 10px;
+            position: absolute;
+            bottom: 0px;
+            transition: height 3s ease-in-out;
+        }
+        
+        .animate {
+            height: 250px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Coffee Machine</h1>
+    <div>
+        <div class="cm">
+            <button>Start</button>
+            <button>Stop</button>
+        </div>
+        <div class="c">
+            <div class="st"></div>
+            <div class="cup">
+                <div class="co"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var coffee = document.querySelector(".co");
+        var btns = document.querySelectorAll("button")
+
+        btns[0].addEventListener("click", () => {
+            coffee.classList.add("animate");
+        })
+        btns[1].addEventListener("click", () => {
+            var h = window.getComputedStyle(coffee).height;
+            coffee.classList.remove("animate");
+            coffee.style.height = h;
+        })
+    </script>
+</body>
+
+</html>
