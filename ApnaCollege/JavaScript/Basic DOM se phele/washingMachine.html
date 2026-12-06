@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WashingMachine</title>
+    <style>
+        .c {
+            width: 500px;
+            height: 800px;
+            border: 2px solid black;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    
+        .cir {
+            width: 300px;
+            height: 300px;
+            background-color: black;
+            border-radius: 50%;
+            outline: 10px solid grey;
+            outline-offset: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+    
+        .w {
+            background-color: aqua;
+            opacity: 0.5;
+            width: 100%;
+            height: 50%;
+            position: absolute;
+            bottom: 0px;
+            /* overflow: ; */
+        }
+    
+        .animate {
+            animation: tr 5s ease infinite;
+        }
+    
+        @keyframes tr {
+            0% {
+                transform: rotate(0deg);
+            }
+    
+            25% {
+                transform: rotate(90deg);
+            }
+    
+            50% {
+                transform: rotate(180deg);
+            }
+    
+            75% {
+                transform: rotate(270deg);
+            }
+    
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Washing Machine</h1>
+    <div class="c">
+        <div class="cir">
+            <div class="w"></div>
+        </div>
+        <button>Start</button>
+        <button>Stop</button>
+    </div>
+    <script>
+        var cir = document.querySelector(".cir");
+        var btns = document.querySelectorAll("button");
+        btns[0].addEventListener("click", () => {
+            cir.classList.add("animate");
+        })
+        btns[1].addEventListener("click", () => {
+            cir.classList.remove("animate");
+        })
+    </script>
+</body>
+
+</html>
