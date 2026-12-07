@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Qs2. Add following attributes to the element :
+- Change placeholder value of input to “username”
+- Change the id of button to “btn” -->
+
+    <script>
+        let button = document.createElement("button");
+        let input = document.createElement("input");
+        button.innerText = "Click me";
+        document.querySelector("body").append(input);
+        document.querySelector("body").append(button);
+
+        button.setAttribute("id", "btn");
+        input.setAttribute("placeholder", "username");
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Access the btn using the querySelector and button id. Change the button
+    background color to blue and text color to white. -->
+    <script>
+        let inp = document.createElement('input');
+        let btn = document.createElement('button');
+        btn.innerText = 'Click me!';
+        inp.placeholder = "username: "
+        btn.id = 'btn'
+
+        btn.setAttribute("id", "btn");
+        inp.setAttribute("placeholder", "username");
+
+        document.querySelector('body').append(inp);
+        document.querySelector('body').append(btn);
+
+        let t = document.querySelector('#btn');
+        t.style.color = 'white';
+        t.style.backgroundColor = 'red'
+    </script>
+</body>
+
+</html>

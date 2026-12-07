@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Washing Machine</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #1e3a5f);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .machine-container {
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      margin-bottom: 25px;
+    }
+
+    .machine {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Header */
+
+    .machine-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .machine-header h2 {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    #status {
+      background: #94a3b8;
+      color: white;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* Mode Selection */
+
+    .mode-section {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .mode-section label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Digital Display */
+
+    .display-section {
+      background: #0f172a;
+      color: #22c55e;
+      display: flex;
+      justify-content: space-around;
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .display-item span {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .display-item h2 {
+      margin-top: 8px;
+      font-family: monospace;
+      font-size: 25px;
+    }
+
+    /* Drum */
+
+    .drum-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0 30px;
+    }
+
+    .drum {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #94a3b8, #475569);
+      padding: 15px;
+      box-shadow:
+        inset 0 5px 15px rgba(0, 0, 0, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .drum-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0f172a, #334155);
+      border: 8px solid #cbd5e1;
+      overflow: hidden;
+    }
+
+    .drum-inner.spinning {
+      animation: rotateDrum 1.5s linear infinite;
+    }
+
+    @keyframes rotateDrum {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Clothes */
+
+    .clothes {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .cloth {
+      position: absolute;
+      width: 45px;
+      height: 65px;
+      border-radius: 12px;
+    }
+
+    .cloth1 {
+      background: #ef4444;
+      top: 30px;
+      left: 35px;
+    }
+
+    .cloth2 {
+      background: #3b82f6;
+      top: 75px;
+      right: 25px;
+    }
+
+    .cloth3 {
+      background: #facc15;
+      bottom: 15px;
+      left: 65px;
+    }
+
+    /* Water Animation */
+
+    .water {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: rgba(14, 165, 233, 0.7);
+      z-index: 3;
+      transition: height 1s ease;
+    }
+
+    /* Buttons */
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      flex: 1;
+      padding: 13px 8px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      opacity: 0.85;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #startBtn {
+      background: #16a34a;
+    }
+
+    #pauseBtn {
+      background: #d97706;
+    }
+
+    #resetBtn {
+      background: #dc2626;
+    }
+
+    /* Progress Bar */
+
+    .progress-section {
+      text-align: left;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    #progress {
+      width: 0%;
+      height: 100%;
+      background: #16a34a;
+      transition: width 0.5s;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 400px) {
+      .machine {
+        padding: 18px;
+      }
+
+      .drum {
+        width: 190px;
+        height: 190px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+  <body>
+    <div class="machine-container">
+      <h1>Smart Washing Machine</h1>
+      <p class="subtitle">Advanced Laundry Control System</p>
+
+      <div class="machine">
+        <!-- Machine Header -->
+        <div class="machine-header">
+          <h2>WASH PRO</h2>
+          <span id="status">IDLE</span>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+          <div class="mode-section">
+            <label>Select Wash Mode</label>
+
+            <select id="washMode">
+              <option value="10">Quick Wash - 10 Min</option>
+              <option value="20">Normal Wash - 20 Min</option>
+              <option value="30">Heavy Wash - 30 Min</option>
+            </select>
+          </div>
+
+          <div class="display-section">
+            <div class="display-item">
+              <span>TIME LEFT</span>
+              <h2 id="timer">00:00</h2>
+            </div>
+
+            <div class="display-item">
+              <span>WATER LEVEL</span>
+              <h2 id="waterText">0%</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Washing Drum -->
+        <div class="drum-container">
+          <div class="drum">
+            <div class="drum-inner" id="drum">
+              <div class="clothes">
+                <div class="cloth cloth1"></div>
+                <div class="cloth cloth2"></div>
+                <div class="cloth cloth3"></div>
+              </div>
+
+              <div class="water" id="water"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button id="startBtn">START</button>
+
+          <button id="pauseBtn" disabled>PAUSE</button>
+
+          <button id="resetBtn">RESET</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+          <div class="progress-info">
+            <span>WASHING PROGRESS</span>
+            <span id="progressText">0%</span>
+          </div>
+
+          <div class="progress-bar">
+            <div id="progress"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer">SMART TECHNOLOGY • BETTER CLEANING</p>
+    </div>
+  </body>
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const washMode = document.getElementById("washMode");
+    const timerDisplay = document.getElementById("timer");
+    const status = document.getElementById("status");
+
+    const drum = document.getElementById("drum");
+    const water = document.getElementById("water");
+
+    const waterText = document.getElementById("waterText");
+    const progress = document.getElementById("progress");
+    const progressText = document.getElementById("progressText");
+
+    let totalTime = 0;
+    let remainingTime = 0;
+    let interval = null;
+
+    let isRunning = false;
+
+    // Format seconds into MM:SS
+    function formatTime(seconds) {
+      let minutes = Math.floor(seconds / 60);
+      let secs = seconds % 60;
+
+      return (
+        String(minutes).padStart(2, "0") + ":" + String(secs).padStart(2, "0")
+      );
+    }
+
+    // Update screen
+    function updateDisplay() {
+      timerDisplay.textContent = formatTime(remainingTime);
+
+      let completed =
+        totalTime === 0
+          ? 0
+          : Math.floor(((totalTime - remainingTime) / totalTime) * 100);
+
+      progress.style.width = completed + "%";
+      progressText.textContent = completed + "%";
+
+      // Simulate water level during cycle
+      let waterLevel = 0;
+
+      if (remainingTime > totalTime * 0.65) {
+        waterLevel = 70;
+      } else if (remainingTime > totalTime * 0.25) {
+        waterLevel = 35;
+      } else {
+        waterLevel = 10;
+      }
+
+      water.style.height = waterLevel + "%";
+      waterText.textContent = waterLevel + "%";
+    }
+
+    // Start washing
+    function startWashing() {
+      if (isRunning) return;
+
+      if (remainingTime === 0) {
+        totalTime = Number(washMode.value) * 60;
+        remainingTime = totalTime;
+      }
+
+      isRunning = true;
+
+      status.textContent = "WASHING";
+      status.style.background = "#16a34a";
+
+      drum.classList.add("spinning");
+
+      startBtn.disabled = true;
+      washMode.disabled = true;
+      pauseBtn.disabled = false;
+
+      updateDisplay();
+
+      interval = setInterval(() => {
+        if (remainingTime > 0) {
+          remainingTime--;
+
+          updateDisplay();
+        } else {
+          completeWashing();
+        }
+      }, 1000);
+    }
+
+    // Pause washing
+    function pauseWashing() {
+      if (!isRunning) return;
+
+      clearInterval(interval);
+
+      isRunning = false;
+
+      drum.classList.remove("spinning");
+
+      status.textContent = "PAUSED";
+      status.style.background = "#d97706";
+
+      startBtn.disabled = false;
+      startBtn.textContent = "RESUME";
+
+      pauseBtn.disabled = true;
+    }
+
+    // Complete washing
+    function completeWashing() {
+      clearInterval(interval);
+
+      isRunning = false;
+
+      remainingTime = 0;
+
+      updateDisplay();
+
+      drum.classList.remove("spinning");
+
+      status.textContent = "COMPLETED";
+      status.style.background = "#2563eb";
+
+      startBtn.disabled = true;
+      pauseBtn.disabled = true;
+
+      washMode.disabled = false;
+
+      water.style.height = "0%";
+      waterText.textContent = "0%";
+
+      startBtn.textContent = "START";
+
+      alert("Washing Completed Successfully!");
+    }
+
+    // Reset machine
+    function resetWashing() {
+      clearInterval(interval);
+
+      isRunning = false;
+
+      totalTime = 0;
+      remainingTime = 0;
+
+      timerDisplay.textContent = "00:00";
+
+      progress.style.width = "0%";
+      progressText.textContent = "0%";
+
+      water.style.height = "0%";
+      waterText.textContent = "0%";
+
+      drum.classList.remove("spinning");
+
+      status.textContent = "IDLE";
+      status.style.background = "#94a3b8";
+
+      startBtn.disabled = false;
+      startBtn.textContent = "START";
+
+      pauseBtn.disabled = true;
+      washMode.disabled = false;
+    }
+
+    // Button Events
+    startBtn.addEventListener("click", startWashing);
+
+    pauseBtn.addEventListener("click", pauseWashing);
+
+    resetBtn.addEventListener("click", resetWashing);
+  </script>
+</html>
