@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Not really!</h1>
+    <h3>Exactly you are mine!</h3>
+    <p>Only for formality!</p>
+    <button>Click Me!</button>
+    <script>
+        let h1 = document.querySelector('h1');
+        let h3 = document.querySelector('h3');
+        let p = document.querySelector('p');
+        let btn = document.querySelector('button');
+
+        function changeColor() {
+            this.style.backgroundColor = "blue";
+            this.style.color = "white";
+            console.log("Completed!");
+        }
+        h1.addEventListener('click', changeColor);
+        h3.addEventListener('click', changeColor);
+        p.addEventListener('click', changeColor);
+        btn.addEventListener('click', changeColor);
+    </script>
+</body>
+
+</html>

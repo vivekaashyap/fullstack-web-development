@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="/action">
+        <input type="text" class="name">
+        <input type="password" class="pass">
+        <button>Submit!!!</button>
+    </form>
+    <script>
+        let form = document.querySelector('form');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let user = this.elements[0];
+            let pass = this.elements[1];
+            alert(`Your name is ${user.value} and your pass is ${pass.value}`);
+            console.log('Submit ho gya baii!!!');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" placeholder="Enter your choice: ">
+    <button>Click me !</button>
+    <script>
+        let btn = document.querySelector('input');
+        btn.addEventListener("keyup", function() {
+            if (event.code == 'KeyU') console.log('upward');
+            else if (event.code == 'KeyR') console.log('right');
+            else if (event.code == 'KeyL') console.log('left');
+            else if (event.code == 'KeyD') console.log('down');
+        });
+    </script>
+</body>
+
+</html>

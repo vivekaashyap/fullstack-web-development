@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>My personal text editor</h1>
+    <p></p>
+    <input type="text" class="team">
+    <button class="submit">Submit!!!!</button>
+
+
+    <script>
+        let p = document.querySelector('p');
+        let inp = document.querySelector('input');
+        inp.addEventListener('input', function() {
+            event.preventDefault();
+            p.innerText = inp.value;
+            console.log(inp.value);
+        });
+    </script>
+</body>
+
+</html>
