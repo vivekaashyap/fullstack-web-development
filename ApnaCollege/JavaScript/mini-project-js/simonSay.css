@@ -1,0 +1,55 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    flex-direction: column;
+    padding: 20px;
+    gap: 30px;
+}
+
+.btn {
+    height: 200px;
+    width: 200px;
+    border-radius: 20%;
+    border: 10px solid black;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin: 2rem;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+}
+
+.red {
+    background-color: rgb(220, 44, 44);
+}
+
+.yellow {
+    background-color: rgb(213, 213, 46);
+}
+
+.green {
+    background-color: rgb(42, 212, 42);
+}
+
+.purple {
+    background-color: rgb(228, 48, 228);
+}
+
+.flash {
+    background-color: white;
+}
+
+.userflash {
+    background-color: blue;
+}

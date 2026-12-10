@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Todo App</h1>
+    <input type="text" placeholder="Enter your task: ">
+    <button>Add Task</button>
+    <ul>
+        <li>GitHub <button class="delete">Delete</button> </li>
+        <li>LeetCode <button class="delete">Delete</button></li>
+    </ul>
+
+    <script>
+        let inp = document.querySelector('input');
+        let btn = document.querySelector('button');
+        let ul = document.querySelector('ul');
+
+        btn.addEventListener('click', function(event) {
+            let item = document.createElement('li');
+            item.innerText = inp.value;
+
+            let dlbtn = document.createElement('button');
+            dlbtn.innerText = "Delete";
+            dlbtn.classList.add('delete');
+
+            item.appendChild(dlbtn);
+            ul.appendChild(item);
+            inp.value = "";
+        });
+        ul.addEventListener('click', function() {
+            if (event.target.nodeName == 'BUTTON') {
+                let listItem = event.target.parentElement;
+                listItem.remove();
+                console.log("ha ji paajiii")
+            }
+        });
+    </script>
+</body>
+
+</html>
