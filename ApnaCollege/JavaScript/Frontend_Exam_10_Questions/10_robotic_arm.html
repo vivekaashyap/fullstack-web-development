@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotic Arm Simulator</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+#scene { height: 260px; position: relative; background: #e2e8f0; overflow: hidden; }
+#scene { width: 340px; max-width: 100%; }
+#base { position: absolute; left: 140px; bottom: 0; width: 40px; height: 30px; background: #475569; }
+#arm { position: absolute; left: 160px; top: 225px; width: 95px; height: 10px; background: orange; transform-origin: 0 5px; transition: transform .7s linear; }
+#forearm { position: absolute; left: 95px; top: 0; width: 85px; height: 10px; background: #ea580c; transform-origin: 0 5px; transition: transform .7s linear; }
+#grip { position: absolute; left: 80px; top: -4px; width: 12px; height: 18px; border: 3px solid #334155; transition: height .4s; }
+#scene.grip #grip { height: 10px; }
+#box { position: absolute; left: 252px; top: 235px; width: 25px; height: 25px; background: tomato; transition: left .7s linear, top .7s linear; }
+#target { position: absolute; left: 51px; bottom: 0; width: 34px; height: 8px; background: lightgreen; font-size: 10px; text-align: center; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Robotic Arm Simulator</h1>
+
+<div id="scene"><div id="base"></div><div id="arm"><div id="forearm"><div id="grip"></div></div></div>
+<div id="box"></div><div id="target">Drop</div></div>
+<button id="start">Start</button><button id="reset">Reset</button><p id="status">Ready</p>
+
+</main>
+<aside><strong>Simple logic</strong><p>CSS rotate aur transition arm ko move karte hain. setTimeout se pick, grip, lift, move aur drop ka sequence chalao. Reset par timers aur classes clear karo. Yeh simple visual simulation hai.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+let busy = false, timers = [];
+const scene = $("#scene");
+function later(fn, delay) { timers.push(setTimeout(fn, delay)); }
+function pointAt(x, y) {
+  const dx = x - 160, dy = y - 230, a = 95, b = 85;
+  const cosB = Math.max(-1, Math.min(1, (dx*dx + dy*dy - a*a - b*b) / (2*a*b)));
+  const angleB = Math.acos(cosB);
+  const angleA = Math.atan2(dy, dx) - Math.atan2(b*Math.sin(angleB), a + b*Math.cos(angleB));
+  $("#arm").style.transform = "rotate(" + angleA + "rad)";
+  $("#forearm").style.transform = "rotate(" + angleB + "rad)";
+}
+pointAt(160, 65);
+$("#start").onclick = () => {
+  if (busy) return;
+  busy = true; $("#start").disabled = true;
+  pointAt(264, 235); $("#status").textContent = "Moving to box";
+  later(() => { scene.className = "grip"; $("#status").textContent = "Gripping"; }, 800);
+  later(() => { pointAt(264, 115); $("#box").style.top = "115px"; $("#status").textContent = "Lifting"; }, 1500);
+  later(() => { pointAt(68, 115); $("#box").style.left = "56px"; $("#status").textContent = "Moving to target"; }, 2300);
+  later(() => { pointAt(68, 235); $("#box").style.top = "235px"; $("#status").textContent = "Placing"; }, 3100);
+  later(() => { scene.className = ""; $("#status").textContent = "Placed"; }, 3900);
+  later(() => { pointAt(160, 65); busy = false; $("#status").textContent = "Placed! Reset to repeat"; }, 4300);
+};
+$("#reset").onclick = () => {
+  timers.forEach(clearTimeout); timers = []; busy = false;
+  scene.className = ""; $("#box").style.left = ""; $("#box").style.top = "";
+  pointAt(160, 65);
+  $("#start").disabled = false; $("#status").textContent = "Ready";
+};
+
+</script>
+</body>
+</html>

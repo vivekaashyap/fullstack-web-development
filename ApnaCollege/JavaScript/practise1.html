@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #shaft {
+            height: 240px;
+            position: relative;
+            background: #ddd;
+        }
+
+        #lift {
+            position: absolute;
+            bottom: 0;
+            height: 50px;
+            width: 80px;
+            background: steelblue;
+            transition: bottom 1s;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="shaft">
+        <div id="lift">Lift</div>
+    </div>
+    <p id="status">Floor: 0 — Idle</p>
+    <button data-floor="0">0</button>
+    <button data-floor="1">1</button>
+    <button data-floor="2">2</button>
+    <button data-floor="3">3</button>
+
+    <script>
+        let current = 0;
+        const buttons = document.querySelectorAll("button[data-floor]");
+        const lift = document.querySelector("#lift");
+        const status = document.querySelector("#status");
+
+        buttons.forEach(button => button.onclick = () => {
+            const destination = Number(button.dataset.floor);
+            if (destination === current) return;
+
+            buttons.forEach(b => b.disabled = true);
+            status.textContent = "Moving...";
+            lift.style.bottom = destination * 60 + "px";
+
+            setTimeout(() => {
+                current = destination;
+                status.textContent = `Floor: ${current} — Arrived`;
+                buttons.forEach(b => b.disabled = false);
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Security Vault</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+#pad { display: grid; grid-template-columns: repeat(3, 52px); }
+#door { background: #475569; color: white; padding: 20px; border-radius: 8px; transition: transform .5s, background .5s; }
+#door.open { background: #15803d; transform: scale(.95); }
+.shake { animation: shake .3s; }
+@keyframes shake { 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Digital Security Vault</h1>
+
+<div id="door">Vault locked</div><input id="pin" readonly placeholder="PIN">
+<div id="pad">
+<button class="digit">0</button><button class="digit">1</button><button class="digit">2</button><button class="digit">3</button><button class="digit">4</button><button class="digit">5</button><button class="digit">6</button><button class="digit">7</button><button class="digit">8</button><button class="digit">9</button>
+</div><button id="clear">Clear</button><button id="enter">Enter</button><p id="message"></p>
+
+</main>
+<aside><strong>Simple logic</strong><p>Digit buttons se PIN banao. Correct demo PIN 2580 par door open karo. Teen galat attempts ke baad 5 seconds ke liye buttons disable karo.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+let pin = "", attempts = 0, locked = false;
+function show() { $("#pin").value = "*".repeat(pin.length); }
+function disable(value) { all("#pad button, #clear, #enter").forEach(b => b.disabled = value); }
+all(".digit").forEach(b => b.onclick = () => {
+  if (!locked && pin.length < 4) { pin += b.textContent; show(); }
+});
+$("#clear").onclick = () => { pin = ""; show(); };
+$("#enter").onclick = () => {
+  if (locked) return;
+  if (pin === "2580") {
+    $("#door").classList.add("open"); $("#door").textContent = "Vault unlocked";
+    $("#message").textContent = "Correct PIN"; attempts = 0; disable(true); return;
+  }
+  attempts++; pin = ""; show();
+  $("#message").textContent = "Wrong PIN";
+  $("#pin").classList.remove("shake");
+  void $("#pin").offsetWidth;
+  $("#pin").classList.add("shake");
+  if (attempts >= 3) {
+    locked = true; disable(true); $("#message").textContent = "Locked for 5 seconds";
+    setTimeout(() => {
+      locked = false; attempts = 0; disable(false); $("#message").textContent = "Try again";
+    }, 5000);
+  }
+};
+
+</script>
+</body>
+</html>

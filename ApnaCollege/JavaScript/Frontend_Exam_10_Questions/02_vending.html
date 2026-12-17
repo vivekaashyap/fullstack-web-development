@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Vending Machine</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+.products { display: grid; grid-template-columns: repeat(2, 1fr); }
+#tray { min-height: 70px; background: #e2e8f0; padding: 12px; }
+.drop { display: inline-block; animation: drop .6s; }
+@keyframes drop { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Smart Vending Machine</h1>
+
+<div class="products">
+<button class="product" data-name="Water" data-price="10">Water ₹10</button>
+<button class="product" data-name="Juice" data-price="20">Juice ₹20</button>
+<button class="product" data-name="Chips" data-price="15">Chips ₹15</button>
+<button class="product" data-name="Tea" data-price="25">Tea ₹25</button>
+</div>
+<p>Selected <span id="selected">None</span></p>
+<button data-money="5">Add ₹5</button><button data-money="10">Add ₹10</button><button data-money="20">Add ₹20</button>
+<p>Balance ₹<span id="balance">0</span></p>
+<button id="buy">Buy</button><p id="message"></p><div id="tray">Collection tray</div>
+
+</main>
+<aside><strong>Simple logic</strong><p>Product ki price aur balance compare karo. Balance enough ho to price minus karo aur tray mein item dikhao.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+let balance = 0, product = null;
+all(".product").forEach(b => b.onclick = () => {
+  product = { name: b.dataset.name, price: Number(b.dataset.price) };
+  $("#selected").textContent = product.name;
+});
+all("[data-money]").forEach(b => b.onclick = () => {
+  balance += Number(b.dataset.money);
+  $("#balance").textContent = balance;
+});
+$("#buy").onclick = () => {
+  if (!product) { $("#message").textContent = "Select a product"; return; }
+  if (balance < product.price) { $("#message").textContent = "Insufficient balance"; return; }
+  balance -= product.price;
+  $("#balance").textContent = balance;
+  $("#message").textContent = product.name + " dispensed";
+  const item = document.createElement("span");
+  item.className = "drop";
+  item.textContent = " " + product.name;
+  $("#tray").replaceChildren(item);
+};
+
+</script>
+</body>
+</html>

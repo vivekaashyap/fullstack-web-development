@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Light</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+.signal { background: #334155; padding: 12px; width: fit-content; border-radius: 12px; }
+.lamp { width: 44px; height: 44px; background: #64748b; border-radius: 50%; margin: 7px; }
+#red.active { background: red; } #yellow.active { background: yellow; } #green.active { background: limegreen; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Traffic Light</h1>
+
+<div class="signal"><div id="red" class="lamp"></div><div id="yellow" class="lamp"></div><div id="green" class="lamp"></div></div>
+<p>Time left <span id="count"></span>s</p><p>Pedestrian <strong id="walk">WAIT</strong></p>
+<button id="request">Request crossing</button><p id="message"></p>
+
+</main>
+<aside><strong>Simple logic</strong><p>Array se green, yellow, red sequence chalao. Request aane par bhi yellow ke baad red aata hai. Red par hi WALK dikhao.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+const phases = ["green", "yellow", "red"];
+let index = 0, seconds = 5, requested = false;
+function show() {
+  all(".lamp").forEach(x => x.classList.remove("active"));
+  $("#" + phases[index]).classList.add("active");
+  $("#count").textContent = seconds;
+  $("#walk").textContent = phases[index] === "red" ? "WALK" : "WAIT";
+}
+$("#request").onclick = () => {
+  if (phases[index] === "red") { $("#message").textContent = "Crossing available"; return; }
+  requested = true; $("#message").textContent = "Request queued";
+};
+show();
+setInterval(() => {
+  seconds--;
+  if (seconds === 0) {
+    if (phases[index] === "green" && requested) index = 1;
+    else index = (index + 1) % phases.length;
+    if (phases[index] === "red") { requested = false; $("#message").textContent = ""; }
+    seconds = 5;
+  }
+  show();
+}, 1000);
+
+</script>
+</body>
+</html>

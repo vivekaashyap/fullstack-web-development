@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Home Lighting</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+#room { display: flex; gap: 50px; padding: 25px; background: #334155; }
+.bulb { width: 60px; height: 60px; border-radius: 50%; background: #111827; }
+.bulb.on { background: var(--glow, #ffff99); box-shadow: 0 0 40px var(--glow, #ffff99); opacity: var(--brightness, .7); }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Smart Home Lighting</h1>
+
+<div id="room"><div class="bulb on" id="light1"></div><div class="bulb on" id="light2"></div></div>
+<button data-light="light1">Toggle light 1</button><button data-light="light2">Toggle light 2</button>
+<p><label>Brightness <input id="brightness" type="range" min="0" max="100" value="70"></label></p>
+<p><label>Colour <input id="colour" type="color" value="#ffff99"></label></p>
+
+</main>
+<aside><strong>Simple logic</strong><p>Har light par on class toggle karo. Slider aur colour input se CSS variables update hote hain, isliye glow turant badalta hai.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+all("[data-light]").forEach(b => b.onclick = () => {
+  $("#" + b.dataset.light).classList.toggle("on");
+});
+function update() {
+  $("#room").style.setProperty("--glow", $("#colour").value);
+  $("#room").style.setProperty("--brightness", Number($("#brightness").value) / 100);
+}
+$("#colour").oninput = update;
+$("#brightness").oninput = update;
+update();
+
+</script>
+</body>
+</html>

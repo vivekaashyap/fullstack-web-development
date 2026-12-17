@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Dashboard</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+.gauge { width: 130px; height: 130px; border: 8px solid #475569; border-radius: 50%; display: grid; place-content: center; text-align: center; font-size: 22px; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Car Dashboard</h1>
+
+<div class="gauge"><span id="speed">0</span> km/h</div>
+<p>Fuel <span id="fuel">100</span>%</p><p id="lights">Lights Off</p><p id="message"></p>
+<button id="engine">Start Engine</button><button id="accelerate">Accelerate</button>
+<button id="brake">Brake</button><button id="headlight">Headlights</button>
+
+</main>
+<aside><strong>Simple logic</strong><p>Engine, speed, fuel aur lights variables mein rakho. Engine on ho tab speed badhao. Math.max se speed zero se neeche nahi jayegi.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+let engine = false, speed = 0, fuel = 100, lights = false;
+function show() {
+  $("#speed").textContent = speed; $("#fuel").textContent = fuel;
+  $("#lights").textContent = lights ? "Lights On" : "Lights Off";
+  $("#engine").textContent = engine ? "Stop Engine" : "Start Engine";
+}
+$("#engine").onclick = () => {
+  if (!engine && fuel === 0) { $("#message").textContent = "No fuel"; return; }
+  engine = !engine;
+  if (!engine) speed = 0;
+  $("#message").textContent = engine ? "Engine on" : "Engine off"; show();
+};
+$("#accelerate").onclick = () => {
+  if (!engine || fuel <= 0) { $("#message").textContent = "Engine off or no fuel"; return; }
+  speed += 10; fuel--;
+  if (fuel === 0) { engine = false; speed = 0; }
+  $("#message").textContent = fuel < 20 ? "Low fuel" : ""; show();
+};
+$("#brake").onclick = () => { speed = Math.max(0, speed - 10); show(); };
+$("#headlight").onclick = () => { lights = !lights; show(); };
+show();
+
+</script>
+</body>
+</html>

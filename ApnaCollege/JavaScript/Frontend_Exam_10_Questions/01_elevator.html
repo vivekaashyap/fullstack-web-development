@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevator Simulator</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+#shaft { position: relative; height: 240px; background: #e2e8f0; }
+.floor { height: 60px; border-bottom: 1px solid #94a3b8; padding: 8px; }
+#lift { position: absolute; bottom: 0; left: 35%; height: 58px; width: 80px; background: steelblue; color: white; display: grid; place-items: center; transition: bottom 1s; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Elevator Simulator</h1>
+
+<div id="shaft"><div class="floor">3</div><div class="floor">2</div><div class="floor">1</div><div class="floor">0</div><div id="lift">Lift</div></div>
+<p id="status">Floor 0 - Idle</p>
+<div id="controls"><button data-floor="0">0</button><button data-floor="1">1</button><button data-floor="2">2</button><button data-floor="3">3</button></div>
+
+</main>
+<aside><strong>Simple logic</strong><p>Floor number ko 60 se multiply karke lift ki bottom position set karo. Transition movement dikhata hai. Arrival tak buttons disable rehte hain.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+let current = 0;
+all("[data-floor]").forEach(b => b.onclick = () => {
+  const next = Number(b.dataset.floor);
+  if (next === current) return;
+  all("[data-floor]").forEach(x => x.disabled = true);
+  $("#status").textContent = "Moving...";
+  $("#lift").style.bottom = next * 60 + "px";
+  setTimeout(() => {
+    current = next;
+    $("#status").textContent = "Floor " + current + " - Arrived";
+    all("[data-floor]").forEach(x => x.disabled = false);
+  }, 1000);
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATM Simulator</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+#account { background: #e2e8f0; padding: 12px; border-radius: 8px; }
+
+</style>
+</head>
+<body>
+<main>
+<h1>ATM Simulator</h1>
+
+<input id="pin" type="password" placeholder="Demo PIN 1234"><button id="verify">Verify</button>
+<section id="account" hidden><p>Balance ₹<span id="balance">5000</span></p>
+<input id="amount" type="number" placeholder="Amount"><button id="withdraw">Withdraw</button></section>
+<p id="message"></p>
+
+</main>
+<aside><strong>Simple logic</strong><p>Demo PIN 1234 hai. Verify hone par account dikhao. Amount positive aur balance se kam ya equal ho to balance se minus karo.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+let balance = 5000;
+$("#verify").onclick = () => {
+  const ok = $("#pin").value === "1234";
+  $("#account").hidden = !ok;
+  $("#message").textContent = ok ? "Verified" : "Wrong PIN";
+};
+$("#withdraw").onclick = () => {
+  if ($("#account").hidden) return;
+  const amount = Number($("#amount").value);
+  if (!Number.isFinite(amount) || amount <= 0 || !Number.isInteger(amount)) { $("#message").textContent = "Invalid amount"; return; }
+  if (amount > balance) { $("#message").textContent = "Insufficient balance"; return; }
+  balance -= amount;
+  $("#balance").textContent = balance;
+  $("#message").textContent = "Withdrawal successful";
+};
+
+</script>
+</body>
+</html>

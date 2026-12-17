@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Aquarium</title>
+<style>
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 16px; background: #f1f5f9; color: #172033; }
+main, aside { background: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+button, input, select { font: inherit; padding: 9px; margin: 4px; }
+button { cursor: pointer; border: 1px solid #94a3b8; border-radius: 6px; background: #e2e8f0; }
+button:disabled { opacity: .5; cursor: default; }
+aside { line-height: 1.5; }
+
+#tank { height: 200px; position: relative; overflow: hidden; background: linear-gradient(#7dd3fc, #0369a1); }
+.fish { position: absolute; top: 40px; left: 5%; font-size: 30px; animation: swim 5s linear infinite alternate; }
+.second { top: 110px; animation-duration: 7s; }
+@keyframes swim { to { left: 85%; } }
+.bubble { position: absolute; bottom: 0; left: 30%; animation: rise 3s linear infinite; color: white; }
+.b2 { left: 65%; animation-delay: 1s; }
+@keyframes rise { to { transform: translateY(-210px); opacity: 0; } }
+.food { position: absolute; top: 0; animation: sink 2s linear forwards; color: brown; }
+@keyframes sink { to { top: 180px; } }
+
+</style>
+</head>
+<body>
+<main>
+<h1>Interactive Aquarium</h1>
+
+<div id="tank"><span class="fish">🐟</span><span class="fish second">🐠</span><span class="bubble">○</span><span class="bubble b2">○</span></div>
+<button id="feed">Feed</button><p id="status">Fish are hungry</p>
+
+</main>
+<aside><strong>Simple logic</strong><p>Feed click par createElement se food banao aur tank mein append karo. CSS food ko neeche laata hai. 2 seconds baad food remove karo.</p></aside>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+$("#feed").onclick = () => {
+  const food = document.createElement("span");
+  food.className = "food"; food.textContent = "• • •";
+  food.style.left = (10 + Math.random() * 70) + "%";
+  $("#tank").appendChild(food);
+  $("#status").textContent = "Fish are eating!";
+  setTimeout(() => { food.remove(); }, 2000);
+};
+
+</script>
+</body>
+</html>
