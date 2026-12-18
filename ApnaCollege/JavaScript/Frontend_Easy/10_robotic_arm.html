@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Robotic Arm</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+#scene { width: 300px; height: 200px; position: relative; background: lightgray; overflow: hidden; }
+#base { position: absolute; bottom: 0; left: 125px; width: 45px; height: 20px; background: #444; }
+#arm { position: absolute; bottom: 20px; left: 145px; width: 75px; height: 10px; background: orange; transform-origin: left; transform: rotate(-90deg); transition: transform .7s; }
+#forearm { position: absolute; left: 75px; width: 65px; height: 10px; background: teal; transform-origin: left; transform: rotate(70deg); transition: transform .7s; }
+#grip { position: absolute; left: 60px; width: 14px; height: 18px; border: 3px solid #444; transition: height .3s; }
+#box { position: absolute; bottom: 0; left: 230px; width: 22px; height: 22px; background: tomato; transition: left .7s, bottom .7s; }
+#target { position: absolute; bottom: 0; left: 30px; width: 30px; height: 5px; background: green; }
+
+</style>
+</head>
+<body>
+<h2>Robotic Arm</h2>
+
+<div id="scene">
+<div id="base"></div>
+<div id="arm"><div id="forearm"><div id="grip"></div></div></div>
+<div id="box"></div>
+<div id="target"></div>
+</div>
+<button onclick="start()">Start</button>
+<button onclick="reset()">Reset</button>
+<p id="msg">Ready</p>
+
+<hr>
+<p><b>Logic</b> - Start par arm rotate karo. setTimeout se box lift, move aur drop dikhao. Reset par styles aur timers clear karo. Yeh simple visual demo hai.</p>
+<script>
+
+let timers = [], busy = false;
+function start() {
+  if (busy) return;
+  busy = true;
+  let arm = document.getElementById("arm");
+  let box = document.getElementById("box");
+  let msg = document.getElementById("msg");
+  arm.style.transform = "rotate(-25deg)";
+  msg.textContent = "Pick";
+  timers.push(setTimeout(function() {
+    document.getElementById("grip").style.height = "10px";
+    arm.style.transform = "rotate(-90deg)";
+    box.style.bottom = "90px"; msg.textContent = "Lift";
+  }, 800));
+  timers.push(setTimeout(function() {
+    arm.style.transform = "rotate(-155deg)";
+    document.getElementById("forearm").style.transform = "rotate(-30deg)";
+    box.style.left = "35px"; msg.textContent = "Move";
+  }, 1600));
+  timers.push(setTimeout(function() {
+    box.style.bottom = "0px";
+    document.getElementById("grip").style.height = "18px";
+    msg.textContent = "Placed";
+  }, 2400));
+}
+function reset() {
+  timers.forEach(clearTimeout); timers = []; busy = false;
+  document.getElementById("arm").style.transform = "";
+  document.getElementById("forearm").style.transform = "";
+  document.getElementById("grip").style.height = "";
+  document.getElementById("box").style.left = "";
+  document.getElementById("box").style.bottom = "";
+  document.getElementById("msg").textContent = "Ready";
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Washing Machine</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        
+        button {
+            padding: 8px;
+            margin: 4px;
+            cursor: pointer;
+        }
+        
+        .machine {
+            background: lightgray;
+            padding: 15px;
+            width: 250px;
+        }
+        
+        #drum {
+            width: 120px;
+            height: 120px;
+            border: 6px solid teal;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+        
+        #water {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 0;
+            background: skyblue;
+        }
+        
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Washing Machine</h2>
+
+    <div class="machine">
+        <select id="mode">
+<option value="5">Quick</option>
+<option value="10">Normal</option>
+<option value="15">Heavy</option>
+</select>
+        <div id="drum">
+            <div id="water"></div>cd ../..
+        </div>
+        <p>Time <span id="time">5</span>s</p>
+        <button onclick="start()">Start / Resume</button>
+        <button onclick="pause()">Pause</button>
+        <button onclick="reset()">Reset</button>
+        <p id="msg">Ready</p>
+    </div>
+
+    <hr>
+    <p><b>Logic</b> - Start par mode ke seconds lo. Har second time ghatao. Pause par timer clear karo aur Resume par bacha time chalao.</p>
+    <script>
+        let time = 0,
+            timer = null;
+
+        function start() {
+            if (timer !== null) return;
+            let mode = document.getElementById("mode");
+            if (time === 0) time = Number(mode.value);
+            mode.disabled = true;
+            document.getElementById("drum").classList.add("spin");
+            document.getElementById("msg").textContent = "Washing";
+            show();
+            timer = setInterval(function() {
+                time--;
+                show();
+                if (time === 0) {
+                    pause();
+                    mode.disabled = false;
+                    document.getElementById("msg").textContent = "Done";
+                }
+            }, 1000);
+        }
+
+        function show() {
+            document.getElementById("time").textContent = time;
+            document.getElementById("water").style.height =
+                time / Number(document.getElementById("mode").value) * 60 + "%";
+        }
+
+        function pause() {
+            clearInterval(timer);
+            timer = null;
+            document.getElementById("drum").classList.remove("spin");
+            document.getElementById("msg").textContent = "Paused";
+        }
+
+        function reset() {
+            pause();
+            time = 0;
+            document.getElementById("mode").disabled = false;
+            document.getElementById("msg").textContent = "Ready";
+            show();
+        }
+    </script>
+</body>
+
+</html>

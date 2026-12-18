@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aquarium</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+#tank { width: 280px; height: 160px; background: skyblue; position: relative; overflow: hidden; border: 2px solid teal; }
+.fish { position: absolute; top: 30px; font-size: 28px; animation: swim 4s linear infinite alternate; }
+.second { top: 90px; animation-duration: 6s; }
+@keyframes swim { to { left: 80%; } }
+.bubble { position: absolute; bottom: 0; left: 40%; animation: rise 3s linear infinite; }
+@keyframes rise { to { transform: translateY(-160px); opacity: 0; } }
+.food { position: absolute; top: 0; color: brown; animation: fall 2s linear; }
+@keyframes fall { to { top: 145px; } }
+
+</style>
+</head>
+<body>
+<h2>Aquarium</h2>
+
+<div id="tank">
+<span class="fish">🐟</span>
+<span class="fish second">🐠</span>
+<span class="bubble">○</span>
+</div>
+<button onclick="feed()">Feed</button>
+<p id="msg">Hungry</p>
+
+<hr>
+<p><b>Logic</b> - Fish aur bubble CSS animation se move hote hain. Feed par food banao aur 2 seconds baad remove karo.</p>
+<script>
+
+function feed() {
+  let food = document.createElement("span");
+  food.className = "food"; food.textContent = "• • •";
+  food.style.left = "50%";
+  document.getElementById("tank").appendChild(food);
+  document.getElementById("msg").textContent = "Eating";
+  setTimeout(function() {
+    food.remove();
+    document.getElementById("msg").textContent = "Hungry";
+  }, 2000);
+}
+
+</script>
+</body>
+</html>

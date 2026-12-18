@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Car Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+.car { width: 160px; height: 80px; position: relative; }
+.roof { width: 70px; height: 30px; background: lightblue; margin-left: 40px; border-radius: 20px 20px 0 0; }
+.body { width: 150px; height: 30px; background: teal; border-radius: 12px; }
+.wheel { position: absolute; bottom: 5px; left: 20px; width: 22px; height: 22px; background: #222; border-radius: 50%; }
+.right { left: 110px; }
+
+</style>
+</head>
+<body>
+<h2>Car Dashboard</h2>
+
+<div class="car"><div class="roof"></div><div class="body"></div><div class="wheel"></div><div class="wheel right"></div></div>
+<p>Speed <span id="speed">0</span> km/h</p>
+<p>Fuel <span id="fuel">100</span>%</p>
+<p id="light">Lights Off</p>
+<button onclick="engine()">Start / Stop</button>
+<button onclick="accelerate()">Accelerate</button>
+<button onclick="brake()">Brake</button>
+<button onclick="lights()">Lights</button>
+<p id="msg">Engine off</p>
+
+<hr>
+<p><b>Logic</b> - Engine on ho tab speed badhao. Brake par 10 ghatao, zero se neeche mat jaane do. Lights ko true/false se toggle karo.</p>
+<script>
+
+let on = false, speed = 0, fuel = 100, light = false;
+function show() {
+  document.getElementById("speed").textContent = speed;
+  document.getElementById("fuel").textContent = fuel;
+}
+function engine() {
+  if (fuel === 0) return;
+  on = !on;
+  if (!on) speed = 0;
+  document.getElementById("msg").textContent = on ? "Engine on" : "Engine off";
+  show();
+}
+function accelerate() {
+  if (on && fuel > 0) {
+    speed += 10; fuel--;
+    if (fuel === 0) { on = false; speed = 0; }
+    show();
+  }
+}
+function brake() { speed = Math.max(0, speed - 10); show(); }
+function lights() {
+  light = !light;
+  document.getElementById("light").textContent = light ? "Lights On" : "Lights Off";
+}
+
+</script>
+</body>
+</html>

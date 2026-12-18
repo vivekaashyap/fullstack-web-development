@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Elevator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        
+        button {
+            padding: 8px;
+            margin: 4px;
+            cursor: pointer;
+        }
+        
+        #building {
+            width: 140px;
+            position: relative;
+            background: lightgray;
+        }
+        
+        #building div:not(#lift) {
+            height: 50px;
+            border-bottom: 1px solid gray;
+        }
+        
+        #lift {
+            position: absolute;
+            bottom: 0;
+            left: 40px;
+            width: 50px;
+            height: 45px;
+            background: teal;
+            color: white;
+            transition: bottom 1s;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Elevator</h2>
+
+    <div id="building">
+        <div id="lift">Lift</div>
+        <div>3</div>
+        <div>2</div>
+        <div>1</div>
+        <div>0</div>
+    </div>
+    <button onclick="move(0)">0</button>
+    <button onclick="move(1)">1</button>
+    <button onclick="move(2)">2</button>
+    <button onclick="move(3)">3</button>
+    <p id="status">Floor 0</p>
+
+    <hr>
+    <p><b>Logic</b> - Button ka floor number lo. Lift ki bottom position floor × 50 karo. 1 second baad buttons enable karo.
+    </p>
+    <script>
+        function move(floor) {
+            let lift = document.getElementById("lift");
+            let status = document.getElementById("status");
+            let buttons = document.querySelectorAll("button");
+            buttons.forEach(b => b.disabled = true);
+            status.textContent = "Moving";
+            lift.style.bottom = floor * 50 + "px";
+            setTimeout(function() {
+                status.textContent = "Floor " + floor + " Arrived";
+                buttons.forEach(b => b.disabled = false);
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

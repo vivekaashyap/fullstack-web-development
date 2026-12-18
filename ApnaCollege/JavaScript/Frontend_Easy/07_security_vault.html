@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Digital Vault</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+#door { width: 120px; padding: 20px; background: gray; color: white; border-radius: 50%; transition: transform .5s; }
+.open { transform: rotate(15deg); background: green !important; }
+.pad { width: 150px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.shake { animation: shake .3s; }
+@keyframes shake { 25%,75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+
+</style>
+</head>
+<body>
+<h2>Digital Vault</h2>
+
+<div id="door">Locked</div>
+<input id="pin" readonly placeholder="PIN">
+<div class="pad">
+<button onclick="digit(1)">1</button><button onclick="digit(2)">2</button><button onclick="digit(3)">3</button><button onclick="digit(4)">4</button><button onclick="digit(5)">5</button><button onclick="digit(6)">6</button><button onclick="digit(7)">7</button><button onclick="digit(8)">8</button><button onclick="digit(9)">9</button><button onclick="digit(0)">0</button>
+</div>
+<button id="clear" onclick="clearPin()">Clear</button>
+<button id="enter" onclick="enterPin()">Enter</button>
+<p id="msg">Demo PIN 2580</p>
+
+<hr>
+<p><b>Logic</b> - Digits ko PIN mein jodo. 2580 sahi hai. Teen baar galat PIN par 5 seconds tak input block karo.</p>
+<script>
+
+let pin = "", wrong = 0, locked = false, opened = false;
+function digit(n) {
+  if (locked || opened || pin.length >= 4) return;
+  pin += n;
+  document.getElementById("pin").value = "*".repeat(pin.length);
+}
+function clearPin() { pin = ""; document.getElementById("pin").value = ""; }
+function enterPin() {
+  if (locked || opened) return;
+  let msg = document.getElementById("msg");
+  if (pin === "2580") {
+    opened = true;
+    document.getElementById("door").classList.add("open");
+    document.getElementById("door").textContent = "Open";
+    msg.textContent = "Unlocked";
+  } else {
+    wrong++; msg.textContent = "Wrong PIN";
+    let input = document.getElementById("pin");
+    input.classList.remove("shake"); void input.offsetWidth;
+    input.classList.add("shake");
+    if (wrong === 3) {
+      locked = true; msg.textContent = "Locked for 5 seconds";
+      setTimeout(function() { locked = false; wrong = 0; msg.textContent = "Try again"; }, 5000);
+    }
+  }
+  clearPin();
+}
+
+</script>
+</body>
+</html>

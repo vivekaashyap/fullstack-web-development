@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Traffic Light</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+.signal { background: #222; padding: 10px; width: 60px; border-radius: 8px; }
+.light { width: 40px; height: 40px; border-radius: 50%; background: gray; margin: 5px 0; }
+
+</style>
+</head>
+<body>
+<h2>Traffic Light</h2>
+
+<div class="signal">
+<div id="red" class="light"></div>
+<div id="yellow" class="light"></div>
+<div id="green" class="light"></div>
+</div>
+<p>Time <span id="time">5</span></p>
+<p id="walk">WAIT</p>
+<button onclick="request()">Crossing Request</button>
+
+<hr>
+<p><b>Logic</b> - State 0 red, 1 yellow, 2 green hai. Timer ke baad green se yellow, phir red. Red par WALK dikhao.</p>
+<script>
+
+let state = 0, time = 5, requested = false;
+function show() {
+  document.getElementById("red").style.background = state === 0 ? "red" : "gray";
+  document.getElementById("yellow").style.background = state === 1 ? "yellow" : "gray";
+  document.getElementById("green").style.background = state === 2 ? "limegreen" : "gray";
+  document.getElementById("walk").textContent = state === 0 ? "WALK" : "WAIT";
+  document.getElementById("time").textContent = time;
+}
+function request() {
+  if (state === 2) { requested = true; time = 1; }
+}
+show();
+setInterval(function() {
+  time--;
+  if (time === 0) {
+    if (state === 2 && requested) state = 1;
+    else if (state === 1) state = 0;
+    else if (state === 0) state = 2;
+    else state = 1;
+    if (state === 0) requested = false;
+    time = 5;
+  }
+  show();
+}, 1000);
+
+</script>
+</body>
+</html>

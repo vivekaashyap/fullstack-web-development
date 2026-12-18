@@ -6,53 +6,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        #shaft {
-            height: 240px;
-            position: relative;
-            background: #ddd;
+        * {
+            box-sizing: border-box;
         }
-
+        
+        button {
+            padding: 5px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        
+        #outer {
+            width: 140px;
+            position: relative;
+            background: lightgray;
+        }
+        
+        #outer div:not(#lift) {
+            height: 50px;
+            border-bottom: 1px solid gray;
+        }
+        
         #lift {
             position: absolute;
             bottom: 0;
-            height: 50px;
-            width: 80px;
-            background: steelblue;
+            left: 40px;
+            width: 50px;
+            height: 45px;
+            background: teal;
+            color: white;
             transition: bottom 1s;
         }
     </style>
 </head>
 
 <body>
-    <div id="shaft">
-        <div id="lift">Lift</div>
+    <h2>Elevator</h2>
+    <div class="outer">
+        <div class="lift">Lift</div>
+        <div id="s">0</div>
+        <div id="s">1</div>
+        <div id="s">2</div>
+        <div id="s">3</div>
     </div>
-    <p id="status">Floor: 0 — Idle</p>
-    <button data-floor="0">0</button>
-    <button data-floor="1">1</button>
-    <button data-floor="2">2</button>
-    <button data-floor="3">3</button>
-
+    <button>0</button>
+    <button>1</button>
+    <button>2</button>
+    <button>3</button>
+    <p id="status">Floor 0</p>
+    <hr>
+    <p><b>Logic - </b>Button ka floor number lo. lift ki bottom floor x 50 kro. 1 sec bd button enable karo</p>
     <script>
-        let current = 0;
-        const buttons = document.querySelectorAll("button[data-floor]");
-        const lift = document.querySelector("#lift");
-        const status = document.querySelector("#status");
-
-        buttons.forEach(button => button.onclick = () => {
-            const destination = Number(button.dataset.floor);
-            if (destination === current) return;
-
+            function move(floor) {
+                let lift = document.getElementById(".lift")
+                let buttons = document.getElementById("buttons")
+                let status = document.getElementById("status")
             buttons.forEach(b => b.disabled = true);
-            status.textContent = "Moving...";
-            lift.style.bottom = destination * 60 + "px";
-
-            setTimeout(() => {
-                current = destination;
-                status.textContent = `Floor: ${current} — Arrived`;
+            status.textContent = "Moving";
+            lift.style.bottom = floor * 50 + "px";
+            setTimeout(function () {
+                status.textContent = "Floor " + floor + " Arrived";
                 buttons.forEach(b => b.disabled = false);
             }, 1000);
-        });
+        }
     </script>
 </body>
 

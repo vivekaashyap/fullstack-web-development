@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vending Machine</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+.machine { background: lightblue; padding: 15px; width: 240px; }
+#tray { background: lightgray; padding: 12px; width: 240px; }
+.drop { animation: drop .5s; }
+@keyframes drop { from { transform: translateY(-15px); } to { transform: translateY(0); } }
+
+</style>
+</head>
+<body>
+<h2>Vending Machine</h2>
+
+<div class="machine">
+<button onclick="selectItem('Water',10)">Water ₹10</button>
+<button onclick="selectItem('Juice',20)">Juice ₹20</button>
+<button onclick="selectItem('Chips',15)">Chips ₹15</button>
+<button onclick="selectItem('Tea',25)">Tea ₹25</button>
+</div>
+<p id="selected">Select item</p>
+<button onclick="add(10)">Add ₹10</button>
+<button onclick="add(20)">Add ₹20</button>
+<p>Balance ₹<span id="balance">0</span></p>
+<button onclick="buy()">Buy</button>
+<p id="message"></p>
+<div id="tray">Tray</div>
+
+<hr>
+<p><b>Logic</b> - Item select karo, money add karo. Agar money price se kam hai to error, warna price minus karke tray mein item dikhao.</p>
+<script>
+
+let money = 0, price = 0, item = "";
+function selectItem(name, cost) {
+  item = name; price = cost;
+  document.getElementById("selected").textContent = item;
+}
+function add(amount) {
+  money += amount;
+  document.getElementById("balance").textContent = money;
+}
+function buy() {
+  let msg = document.getElementById("message");
+  if (price === 0) msg.textContent = "Select item";
+  else if (money < price) msg.textContent = "Not enough money";
+  else {
+    money -= price;
+    document.getElementById("balance").textContent = money;
+    msg.textContent = "Bought " + item;
+    let tray = document.getElementById("tray");
+    tray.innerHTML = '<span class="drop" style="display:inline-block">' + item + '</span>';
+  }
+}
+
+</script>
+</body>
+</html>

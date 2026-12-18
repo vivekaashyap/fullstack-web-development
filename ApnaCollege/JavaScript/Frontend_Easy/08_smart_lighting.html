@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Home Lighting</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+#room { background: #444; padding: 20px; display: flex; gap: 40px; width: 200px; }
+.bulb { width: 50px; height: 50px; border-radius: 50%; background: #ffff99; opacity: .7; }
+
+</style>
+</head>
+<body>
+<h2>Smart Home Lighting</h2>
+
+<div id="room">
+<div id="light1" class="bulb"></div>
+<div id="light2" class="bulb"></div>
+</div>
+<button onclick="toggle('light1')">Light 1</button>
+<button onclick="toggle('light2')">Light 2</button>
+<p>Brightness <input type="range" min="0" max="100" value="70" oninput="bright(this.value)"></p>
+<p>Colour <input type="color" value="#ffff99" oninput="colour(this.value)"></p>
+
+<hr>
+<p><b>Logic</b> - Light button par colour on/off karo. Range se opacity aur colour input se bulb ka background change karo.</p>
+<script>
+
+let color = "#ffff99", brightness = 0.7;
+function toggle(id) {
+  let bulb = document.getElementById(id);
+  if (bulb.dataset.off === "yes") {
+    bulb.dataset.off = "no"; bulb.style.background = color;
+  } else {
+    bulb.dataset.off = "yes"; bulb.style.background = "#222";
+  }
+}
+function bright(value) {
+  brightness = value / 100;
+  document.querySelectorAll(".bulb").forEach(b => b.style.opacity = brightness);
+}
+function colour(value) {
+  color = value;
+  document.querySelectorAll(".bulb").forEach(b => {
+    if (b.dataset.off !== "yes") b.style.background = color;
+  });
+}
+
+</script>
+</body>
+</html>

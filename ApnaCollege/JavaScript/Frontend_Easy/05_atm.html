@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ATM</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; padding: 20px; }
+button { padding: 8px; margin: 4px; cursor: pointer; }
+
+.atm { width: 260px; background: lightgray; padding: 15px; }
+input { width: 95%; padding: 8px; }
+
+</style>
+</head>
+<body>
+<h2>ATM</h2>
+
+<div class="atm">
+<input id="pin" type="password" placeholder="PIN 1234">
+<button onclick="verify()">Verify</button>
+<div id="account" style="display:none">
+<p>Balance ₹<span id="balance">5000</span></p>
+<input id="amount" type="number" placeholder="Amount">
+<button onclick="withdraw()">Withdraw</button>
+</div>
+<p id="msg"></p>
+</div>
+
+<hr>
+<p><b>Logic</b> - PIN 1234 se account open hoga. Amount ko balance se compare karo. Sahi ho to minus karo.</p>
+<script>
+
+let balance = 5000;
+function verify() {
+  let pin = document.getElementById("pin").value;
+  document.getElementById("account").style.display = pin === "1234" ? "block" : "none";
+  document.getElementById("msg").textContent = pin === "1234" ? "Verified" : "Wrong PIN";
+}
+function withdraw() {
+  let amount = Number(document.getElementById("amount").value);
+  let msg = document.getElementById("msg");
+  if (amount <= 0 || !Number.isInteger(amount)) msg.textContent = "Invalid amount";
+  else if (amount > balance) msg.textContent = "Low balance";
+  else {
+    balance -= amount;
+    document.getElementById("balance").textContent = balance;
+    msg.textContent = "Cash withdrawn";
+  }
+}
+
+</script>
+</body>
+</html>
